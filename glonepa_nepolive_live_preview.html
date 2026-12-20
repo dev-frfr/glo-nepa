@@ -1,0 +1,1838 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f9fc">
+  <title>Glo Nepa — Technology, built in Kathmandu</title>
+  <meta name="description" content="Glo Nepa Group Pvt. Ltd. designs, engineers, and operates digital products in Kathmandu—including NepoLive, Nepal's live video commerce app, and the AI Model Token Hub.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Poppins (brand sans) and DM Mono (technical labels) -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Three.js r128 for real-time interactive 3D Kathmandu globe -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <link rel="stylesheet" href="glonepa_nepolive_live_preview.css">
+</head>
+<body>
+  <!-- Branded Opening Curtain Preloader -->
+  <div class="gn-preloader" id="gn-preloader" aria-hidden="true">
+    <div class="gn-preloader-mark">
+      <svg class="gn-preloader-ring" viewBox="0 0 112 112">
+        <circle class="bg" cx="56" cy="56" r="52"/>
+        <circle class="fg" id="preloader-ring-fg" cx="56" cy="56" r="52"/>
+      </svg>
+      <svg class="gn-preloader-svg" viewBox="0 0 68 50">
+        <use href="glonepa_brand_assets.svg#glonepa-gn-mark"/>
+      </svg>
+    </div>
+    <div class="gn-preloader-foot">
+      <span>Kathmandu</span>
+      <div class="gn-preloader-bar"><i id="preloader-bar-fill"></i></div>
+      <span id="preloader-pct">00</span>
+    </div>
+  </div>
+
+  <!-- Route Shutter Curtain -->
+  <div class="route-curtain" id="route-curtain" aria-hidden="true">
+    <div class="route-curtain-label">
+      <svg viewBox="0 0 68 50"><use href="glonepa_brand_assets.svg#glonepa-gn-mark"/></svg>
+      <span id="route-curtain-name">Glo Nepa</span>
+    </div>
+  </div>
+
+  <!-- Custom Dual Spring Cursor (Fine Pointer Only) -->
+  <div class="cx-dot" id="cx-dot" aria-hidden="true"></div>
+  <div class="cx-ring" id="cx-ring" aria-hidden="true"><span id="cx-label"></span></div>
+
+  <!-- Shared Sticky Top Navigation Bar -->
+  <nav class="nav" id="nav" aria-label="Primary navigation">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="shell nav-inner">
+      <a class="brand" href="#home" data-route="home" aria-label="Glo Nepa Group Pvt. Ltd. home">
+        <svg class="brand-svg" viewBox="0 0 236 48" aria-hidden="true"><use href="glonepa_brand_assets.svg#glonepa-logo"/></svg>
+      </a>
+      <div class="nav-links" id="primary-navigation">
+        <a href="#services" data-route="home" data-scroll="services">Services</a>
+        <a href="#work" data-route="home" data-scroll="work">Work</a>
+        <a href="#nepolive" data-route="nepolive">NepoLive</a>
+        <a href="#team" data-route="team">Team</a>
+        <a href="#blog" data-route="blog">Blog</a>
+        <a href="#studio" data-route="home" data-scroll="studio">Studio</a>
+        <a href="#admin" data-route="admin">Admin</a>
+      </div>
+      <button class="menu" id="menu" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       PAGE 1: GLO NEPA HOME (Initial Landing View — NO Blog section here)
+       ======================================================================== -->
+  <div class="page-view is-active" id="view-home" data-view="home">
+    <main id="top">
+      <div class="hero-wrap">
+        <canvas class="home-topo-canvas" id="home-topo-canvas" aria-hidden="true"></canvas>
+
+        <header class="hero shell">
+          <div class="meta mono">
+            <span><strong>Glo Nepa</strong> Group Pvt. Ltd.</span>
+            <span>Product · Mobile · Cloud · Data</span>
+            <span>Kathmandu, Nepal</span>
+            <span class="meta-time">KTM · <span id="clock">--:--:--</span> NPT</span>
+          </div>
+
+          <h1>
+            <span class="line-mask"><span style="--line-delay:40ms">Technology,</span></span>
+            <span class="line-mask"><span style="--line-delay:140ms"><em>designed &amp; built</em></span></span>
+            <span class="line-mask"><span style="--line-delay:240ms">in Kathmandu.</span></span>
+          </h1>
+
+          <div class="hero-bottom reveal" style="--delay:90ms">
+            <p>We partner with founders, banks, clinics, and operators to ship reliable digital platforms—and run our own live commerce app, NepoLive.</p>
+            <div class="hero-actions">
+              <a class="button button-dark" href="#work" data-route="home" data-scroll="work">Explore work <span>↓</span></a>
+              <a class="button button-line" href="#nepolive" data-route="nepolive">Open NepoLive <span>↗</span></a>
+            </div>
+          </div>
+
+          <section class="hero-visual reveal" aria-label="Kathmandu engineering hub and global network">
+            <div class="visual-index">
+              <span class="mono">Engineering HQ · Est. 2025</span>
+              <strong>Kathmandu,<br>Nepal.</strong>
+              <span class="mono">27° 43′ N · 85° 19′ E · UTC+5:45</span>
+              <a class="map-link visual-map-link" href="https://maps.app.goo.gl/77rRExzn4Ujh2Tyz7" target="_blank" rel="noopener noreferrer" data-cursor="MAP ↗">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.686-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.314 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
+                <span>Open office map ↗</span>
+              </a>
+            </div>
+            <div class="visual-rule" aria-hidden="true"><i></i></div>
+            <div class="globe-panel">
+              <span class="globe-kicker mono">Interactive 3D network · Drag to orbit</span>
+              <div class="globe-stage" id="globe-stage" data-cursor="DRAG">
+                <canvas class="globe-3d-canvas" id="globe-3d-canvas"></canvas>
+                <div class="globe-labels-layer" id="globe-labels-layer"></div>
+
+                <!-- Clean SVG fallback if WebGL is unavailable -->
+                <div class="globe-scene-fallback">
+                  <svg class="globe-scene" viewBox="0 0 420 296" role="img" aria-label="Kathmandu connected globally">
+                    <ellipse class="globe-orbit" cx="210" cy="148" rx="168" ry="52" transform="rotate(-14 210 148)"/>
+                    <circle class="globe-sphere" cx="210" cy="148" r="108"/>
+                    <g class="globe-grid">
+                      <ellipse cx="210" cy="148" rx="52" ry="108"/>
+                      <ellipse cx="210" cy="148" rx="90" ry="108"/>
+                      <ellipse cx="210" cy="148" rx="108" ry="38"/>
+                      <path d="M108 112 Q210 132 312 112 M108 184 Q210 164 312 184"/>
+                    </g>
+                    <path class="globe-route" d="M236 138 Q186 78 134 102"/>
+                    <path class="globe-route" d="M236 138 Q278 96 300 128"/>
+                    <path class="globe-route" d="M236 138 Q260 202 292 222"/>
+                    <path class="globe-route" d="M236 138 Q190 138 176 164"/>
+                    <circle class="globe-route-point" data-hub="London · EU Clients" cx="134" cy="102" r="4.5"/>
+                    <circle class="globe-route-point" data-hub="Tokyo · Engineering" cx="300" cy="128" r="4.5"/>
+                    <circle class="globe-route-point" data-hub="Sydney · APAC" cx="292" cy="222" r="4.5"/>
+                    <circle class="globe-route-point" data-hub="Dubai · Payments" cx="176" cy="164" r="4.5"/>
+                    <circle class="globe-origin-pulse" cx="236" cy="138" r="10"/>
+                    <circle class="globe-origin" cx="236" cy="138" r="5"/>
+                    <text class="globe-origin-label" x="246" y="135">KTM</text>
+                  </svg>
+                </div>
+              </div>
+              <p class="globe-status mono">
+                <span id="globe-status">Routes originating from Kathmandu</span>
+                <strong>LIVE HUB · 2026</strong>
+              </p>
+            </div>
+          </section>
+        </header>
+      </div>
+
+      <!-- Static Capability Strip -->
+      <div class="capability-band" aria-label="Core disciplines">
+        <div class="shell capability-strip">
+          <span>Product engineering</span>
+          <span>Mobile apps</span>
+          <span>Video commerce</span>
+          <span>Cloud &amp; infrastructure</span>
+          <span>AI model routing</span>
+          <span>Nepal payments</span>
+          <span>Design &amp; research</span>
+        </div>
+      </div>
+
+      <!-- Services Section (All 5 start neutral & un-highlighted) -->
+      <section class="section shell" id="services" aria-labelledby="services-title">
+        <div class="services-intro">
+          <div class="section-head reveal">
+            <span class="mono">Capabilities</span>
+            <h2 id="services-title">Systems built to<br><em>stay dependable.</em></h2>
+          </div>
+
+          <div class="service-web reveal" id="service-web" aria-label="Interactive capability map">
+            <svg class="service-web-lines" viewBox="0 0 600 340" aria-hidden="true">
+              <circle class="web-ring" cx="300" cy="170" r="118"/>
+              <line class="web-spoke" data-service="service-01" x1="300" y1="170" x2="114" y2="92"/>
+              <line class="web-spoke" data-service="service-02" x1="300" y1="170" x2="486" y2="92"/>
+              <line class="web-spoke" data-service="service-03" x1="300" y1="170" x2="504" y2="238"/>
+              <line class="web-spoke" data-service="service-04" x1="300" y1="170" x2="300" y2="292"/>
+              <line class="web-spoke" data-service="service-05" x1="300" y1="170" x2="96" y2="238"/>
+              <circle class="web-hub" cx="300" cy="170" r="8"/>
+              <circle class="web-point" data-service="service-01" cx="114" cy="92" r="5"/>
+              <circle class="web-point" data-service="service-02" cx="486" cy="92" r="5"/>
+              <circle class="web-point" data-service="service-03" cx="504" cy="238" r="5"/>
+              <circle class="web-point" data-service="service-04" cx="300" cy="292" r="5"/>
+              <circle class="web-point" data-service="service-05" cx="96" cy="238" r="5"/>
+            </svg>
+            <div class="web-core mono">Glo Nepa</div>
+            <button type="button" class="web-node" data-service="service-01" style="--node-x:19%; --node-y:27%">Product</button>
+            <button type="button" class="web-node" data-service="service-02" style="--node-x:81%; --node-y:27%">Mobile</button>
+            <button type="button" class="web-node" data-service="service-03" style="--node-x:84%; --node-y:70%">Cloud</button>
+            <button type="button" class="web-node" data-service="service-04" style="--node-x:50%; --node-y:86%">Design</button>
+            <button type="button" class="web-node" data-service="service-05" style="--node-x:16%; --node-y:70%">Data</button>
+            <span class="web-status mono" id="web-status">Hover or select a service to inspect</span>
+          </div>
+        </div>
+
+        <div class="service-list reveal">
+          <div class="service">
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-01">
+              <span><h3>Product engineering</h3><small>Web platforms · Internal tools · APIs</small></span>
+              <i aria-hidden="true"></i>
+            </button>
+            <div class="service-body" id="service-01">
+              <p>Full-cycle architecture, frontend engineering, and dependable backend APIs built for teams who ship weekly and care about long-term maintainability.</p>
+            </div>
+          </div>
+
+          <div class="service">
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-02">
+              <span><h3>Mobile apps</h3><small>iOS · Android · Real-time video &amp; offline-first</small></span>
+              <i aria-hidden="true"></i>
+            </button>
+            <div class="service-body" id="service-02">
+              <p>Responsive native and cross-platform apps tuned for real-world Nepali mobile networks, local wallets, push alerts, and smooth 60fps feeds.</p>
+            </div>
+          </div>
+
+          <div class="service">
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-03">
+              <span><h3>Cloud &amp; infrastructure</h3><small>Deployments · Observability · Security</small></span>
+              <i aria-hidden="true"></i>
+            </button>
+            <div class="service-body" id="service-03">
+              <p>Automated CI/CD pipelines, resilient database setups, edge media caching, and clear monitoring so launches stay calm under peak traffic.</p>
+            </div>
+          </div>
+
+          <div class="service">
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-04">
+              <span><h3>Design &amp; research</h3><small>Product flows · Brand systems · Prototypes</small></span>
+              <i aria-hidden="true"></i>
+            </button>
+            <div class="service-body" id="service-04">
+              <p>Clear interfaces, testable prototypes, and consistent design systems crafted directly alongside engineers so nothing gets lost in handoff.</p>
+            </div>
+          </div>
+
+          <div class="service">
+            <button class="service-toggle" type="button" aria-expanded="false" aria-controls="service-05">
+              <span><h3>Data &amp; automation</h3><small>Reporting · Billing pipelines · Integrations</small></span>
+              <i aria-hidden="true"></i>
+            </button>
+            <div class="service-body" id="service-05">
+              <p>Automated reconciliation, operational dashboards, and structured pipelines connecting ERP, payment gateways, courier webhooks, and analytics.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Work Section -->
+      <section class="work-shell shell" id="work" aria-labelledby="work-title">
+        <div class="section-head reveal">
+          <span class="mono">Selected work</span>
+          <h2 id="work-title">Products we run &amp;<br><em>platforms we ship.</em></h2>
+        </div>
+
+        <div class="work-grid">
+          <!-- Featured NepoLive Live Commerce Card -->
+          <a class="case case-wide reveal" href="#nepolive" data-route="nepolive" data-cursor="OPEN APP ↗" data-parallax="-14">
+            <div class="case-visual nepolive-case">
+              <div class="nl-case-sheen" aria-hidden="true"></div>
+              <div class="nl-preview-stage">
+                <div class="nl-float-card nl-float-left" aria-hidden="true">
+                  <span class="mono">Live Stream Drop</span>
+                  <strong>−30% Flash Sale</strong>
+                  <span class="mono">14 left · 04:59</span>
+                  <div class="nl-float-bar"><i></i></div>
+                </div>
+
+                <div class="case-phone" aria-hidden="true">
+                  <div>
+                    <div class="cp-notch"></div>
+                    <div class="cp-top">
+                      <span class="cp-live"><i></i> LIVE <span class="cp-eq"><i></i><i></i><i></i></span></span>
+                      <span class="cp-viewers">2.4k</span>
+                    </div>
+                  </div>
+                  <div class="cp-mid">
+                    <svg class="cp-wave" viewBox="0 0 120 62" fill="none">
+                      <path d="M0 44 C26 12, 54 58, 84 26 S112 36, 120 18" stroke="rgba(199,215,247,.55)" stroke-width="1.5"/>
+                      <path d="M0 54 C30 28, 60 62, 92 34 S114 44, 120 28" stroke="rgba(199,215,247,.28)" stroke-width="1"/>
+                    </svg>
+                    <div class="cp-caption">
+                      <b>@pashmina.house</b>
+                      <span>Hand-loomed in Patan. Tap below to choose shade.</span>
+                    </div>
+                    <div class="cp-actions">
+                      <span class="cp-heart">♥</span>
+                      <span>18.2k</span>
+                    </div>
+                  </div>
+                  <div class="cp-product">
+                    <span class="cp-thumb">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    </span>
+                    <div class="cp-prod-meta">
+                      <strong>Cashmere Shawl</strong>
+                      <span>रु 3,450</span>
+                    </div>
+                    <span class="cp-buy">Buy</span>
+                  </div>
+                </div>
+
+                <div class="nl-float-card nl-float-right" aria-hidden="true">
+                  <span class="mono">One-Tap Checkout</span>
+                  <strong>Instant Nepal Pay</strong>
+                  <div class="nl-float-pills">
+                    <span>eSewa</span>
+                    <span>Khalti</span>
+                    <span>COD</span>
+                  </div>
+                </div>
+              </div>
+              <span>NepoLive · Video Commerce</span>
+            </div>
+            <div class="case-meta">
+              <h3>NepoLive</h3>
+              <span class="mono">iOS · Android · 2026</span>
+            </div>
+            <p>Live seller broadcasts, short shoppable video, local wallet checkout, and nationwide parcel tracking across Nepal.</p>
+          </a>
+
+          <!-- Fintech Wallet Card -->
+          <div class="case case-tall reveal" data-parallax="18">
+            <div class="case-visual wallet-case">
+              <div class="wallet-ui">
+                <div class="wallet-scan" aria-hidden="true"></div>
+                <span class="mono">Merchant Settlement</span>
+                <strong>रु 4,82,910</strong>
+                <svg class="wallet-spark" viewBox="0 0 240 28" aria-hidden="true">
+                  <path d="M0 24 L36 18 L72 21 L110 11 L152 15 L196 6 L240 2"/>
+                </svg>
+                <div class="wallet-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <span>Fintech · Core Payments</span>
+            </div>
+            <div class="case-meta">
+              <h3>Fintech Wallet &amp; QR Ledger</h3>
+              <span class="mono">APIs · Web · 2025</span>
+            </div>
+            <p>High-reliability merchant settlement, instant QR verification, and automated daily reconciliation dashboards.</p>
+          </div>
+
+          <!-- Clinic Booking Card -->
+          <div class="case case-tall reveal" data-parallax="14">
+            <div class="case-visual clinic-case">
+              <div class="clinic-ui">
+                <span>Today’s Queue <b>Kathmandu</b></span>
+                <div>
+                  <b>10:30</b>
+                  <p>Dr. P. Sharma<br><small>Follow-up · Token #14</small></p>
+                </div>
+                <div>
+                  <b>11:15</b>
+                  <p>Lab &amp; Diagnostics<br><small>Report ready · SMS sent</small></p>
+                </div>
+              </div>
+              <span>Health Tech · Scheduling</span>
+            </div>
+            <div class="case-meta">
+              <h3>Clinic Booking Network</h3>
+              <span class="mono">Web · SMS · 2025</span>
+            </div>
+            <p>Multi-branch appointment booking, doctor queues, and automated patient notifications designed for busy clinics.</p>
+          </div>
+
+          <!-- Logistics Card -->
+          <div class="case case-wide reveal" data-parallax="-12">
+            <div class="case-visual logistics-case">
+              <div class="fleet">
+                <span>Active Hubs</span>
+                <strong>07</strong>
+              </div>
+              <svg class="logistics-corridor" viewBox="0 0 520 220" aria-hidden="true">
+                <path class="cor-base" d="M36 172 C132 164, 168 86, 260 98 S384 134, 482 62"/>
+                <path class="cor-active" d="M36 172 C132 164, 168 86, 260 98 S384 134, 482 62"/>
+                <circle class="cor-radar" cx="260" cy="98" r="10"/>
+                <circle cx="36" cy="172" r="5.5" fill="#041562"/>
+                <circle cx="260" cy="98" r="6" fill="#3a4e8c" stroke="#fff" stroke-width="2"/>
+                <circle cx="482" cy="62" r="5.5" fill="#041562"/>
+                <text class="cor-label" x="26" y="198">KATHMANDU</text>
+                <text class="cor-label" x="234" y="80">POKHARA</text>
+                <text class="cor-label" x="424" y="46">BIRATNAGAR</text>
+              </svg>
+              <span>Logistics · Dispatch</span>
+            </div>
+            <div class="case-meta">
+              <h3>Nationwide Fleet &amp; COD Tracker</h3>
+              <span class="mono">Operations · 2026</span>
+            </div>
+            <p>Dispatch routing, courier scan timelines, and doorstep Cash-on-Delivery verification across all seven provinces.</p>
+          </div>
+
+          <!-- Featured In-Development Project: AI Model Token Hub -->
+          <a class="case case-featured reveal" href="#contact" data-route="home" data-scroll="contact" data-cursor="EARLY ACCESS">
+            <div class="case-visual tokens-case">
+              <div class="tokens-ui">
+                <div class="tokens-head">
+                  <div class="tokens-balance">
+                    <small>Unified API Router · Volume Meter</small>
+                    <strong id="token-counter">12,500,000 TOKENS</strong>
+                  </div>
+                  <div class="tokens-meta-live">
+                    <span class="tokens-rps" id="token-rps">142 req/s</span>
+                    <span class="tokens-pill"><i></i> Currently Building</span>
+                  </div>
+                </div>
+                <svg class="neural-bus" viewBox="0 0 680 34" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M340 0 V14 H110 V34 M340 14 V34 M340 14 H570 V34"/>
+                </svg>
+                <div class="tokens-models">
+                  <div class="token-model">
+                    <div class="token-model-top"><strong>Reasoning Models</strong><span>Active</span></div>
+                    <small>Pay-as-you-go token packs</small>
+                    <div class="token-bar"><i style="width:76%"></i></div>
+                  </div>
+                  <div class="token-model">
+                    <div class="token-model-top"><strong>Multimodal APIs</strong><span>Routing</span></div>
+                    <small>Single key across providers</small>
+                    <div class="token-bar"><i style="width:62%"></i></div>
+                  </div>
+                  <div class="token-model">
+                    <div class="token-model-top"><strong>Local Billing</strong><span>NPR / USD</span></div>
+                    <small>Instant top-ups &amp; team quotas</small>
+                    <div class="token-bar"><i style="width:84%"></i></div>
+                  </div>
+                </div>
+              </div>
+              <span>AI Model Token Hub · In Development</span>
+            </div>
+            <div class="case-meta">
+              <h3>AI Model Token Hub</h3>
+              <span class="mono">Early Access · 2026</span>
+            </div>
+            <p>A unified marketplace to buy, top up, and manage API tokens across leading AI models with transparent per-project metering and local billing.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Studio Section (Holds Start a project CTA + Official Stamp Head Seal) -->
+      <section class="studio" id="studio" aria-labelledby="studio-title">
+        <div class="shell studio-grid">
+          <div class="reveal">
+            <span class="mono" style="color:var(--faint)">Studio</span>
+            <h2 id="studio-title" style="margin:12px 0 18px;font-size:clamp(28px,3.6vw,44px);font-weight:600;letter-spacing:-.032em;line-height:1.08;">Built for real<br><em>operating conditions.</em></h2>
+            <p class="studio-lead">Glo Nepa Group Pvt. Ltd. is a Kathmandu product studio founded in 2025. We take ideas from first architecture diagram to production systems people rely on daily.</p>
+            <div class="studio-actions">
+              <a class="button button-dark" href="#contact" data-route="home" data-scroll="contact">Start a project <span>↗</span></a>
+              <a class="button button-line" href="https://maps.app.goo.gl/77rRExzn4Ujh2Tyz7" target="_blank" rel="noopener noreferrer" data-cursor="MAP ↗">
+                <svg class="btn-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.686-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.314 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
+                <span>Office on Maps ↗</span>
+              </a>
+            </div>
+            <div class="studio-stamp-row">
+              <svg class="studio-stamp" viewBox="0 0 120 120" role="img" aria-label="Glo Nepa Group Pvt. Ltd. official stamp seal established 2025">
+                <use href="glonepa_brand_assets.svg#glonepa-stamp"/>
+              </svg>
+              <div class="studio-stamp-caption">
+                <strong>Glo Nepa Group Pvt. Ltd.</strong>
+                Registered in Kathmandu, Nepal · Est. 2025.<br>Direct engineering ownership from day one.
+              </div>
+            </div>
+          </div>
+
+          <div class="principles reveal">
+            <article>
+              <span class="mono">Early slices</span>
+              <div>
+                <h3>Ship working slices early</h3>
+                <p>Weekly staging builds replace months of static decks so teams test real flows on real phones quickly.</p>
+              </div>
+            </article>
+            <article>
+              <span class="mono">Local context</span>
+              <div>
+                <h3>Design for local reality</h3>
+                <p>Variable bandwidth, mid-range Android devices, local payment callbacks, and bilingual labels shape every decision.</p>
+              </div>
+            </article>
+            <article>
+              <span class="mono">Clean handoff</span>
+              <div>
+                <h3>Clean ownership after launch</h3>
+                <p>Every repository ships with documentation, runbooks, clear telemetry, and predictable release processes.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home Team Teaser -->
+      <section class="section developer-section shell" id="team" aria-labelledby="home-team-title">
+        <div class="section-head reveal">
+          <span class="mono">People</span>
+          <h2 id="home-team-title"><a href="#team" data-route="team">Small team,<br><em>direct craft.</em> ↗</a></h2>
+          <svg class="team-constellation" viewBox="0 0 170 100" aria-hidden="true">
+            <path d="M24 72 L78 26 L142 52 L112 84 Z"/>
+            <circle cx="24" cy="72" r="4"/>
+            <circle cx="78" cy="26" r="5"/>
+            <circle cx="142" cy="52" r="4"/>
+            <circle cx="112" cy="84" r="3.5"/>
+          </svg>
+        </div>
+
+        <div class="developer-list reveal">
+          <button type="button" class="developer-row" data-profile="asha" data-cursor="VIEW BIO">
+            <span class="developer-name">Asha Rai</span>
+            <span class="developer-role">Frontend engineer</span>
+            <span class="developer-arrow">↗</span>
+          </button>
+          <button type="button" class="developer-row" data-profile="milan" data-cursor="VIEW BIO">
+            <span class="developer-name">Milan Shrestha</span>
+            <span class="developer-role">Backend engineer</span>
+            <span class="developer-arrow">↗</span>
+          </button>
+          <button type="button" class="developer-row" data-profile="nima" data-cursor="VIEW BIO">
+            <span class="developer-name">Nima Gurung</span>
+            <span class="developer-role">Product engineer</span>
+            <span class="developer-arrow">↗</span>
+          </button>
+        </div>
+        <p class="developer-disclaimer mono">Sample team directory — <a href="#team" data-route="team" style="text-decoration:underline">open full Team portfolio ↗</a></p>
+      </section>
+    </main>
+
+    <!-- Contact Footer & Kathmandu Office Live Map Card -->
+    <footer class="footer shell" id="contact">
+      <span class="mono">Let’s talk / New projects &amp; partnerships</span>
+      <div>
+        <a class="mail" href="mailto:hello@glonepa.com" data-cursor="EMAIL ↗">hello<span>@</span>glonepa.com</a>
+      </div>
+
+      <section class="booking" aria-labelledby="booking-title">
+        <div class="booking-intro">
+          <span class="mono">Appointments / Kathmandu time</span>
+          <h2 id="booking-title">Book a conversation.</h2>
+          <p>Choose a time that suits you. We’ll confirm by email within one business day.</p>
+          <a class="map-link booking-map-link" href="https://maps.app.goo.gl/77rRExzn4Ujh2Tyz7" target="_blank" rel="noopener noreferrer" data-cursor="MAP ↗">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.686-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.314 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
+            <span>Find us on Google Maps ↗</span>
+          </a>
+
+          <!-- Kathmandu Office Live Map Card -->
+          <div class="booking-map-card" id="booking-map-card">
+            <div class="booking-map-toolbar">
+              <span class="map-live-label"><i></i> Live Map · Kathmandu</span>
+              <span class="map-coords-badge">27.71°N · 85.32°E</span>
+            </div>
+
+            <div class="booking-map-stage">
+              <div class="booking-map-fallback" id="booking-map-fallback">
+                <span>Loading Google Maps preview…</span>
+                <small>If the embed is blocked by your browser sandbox, use <strong>Open map ↗</strong> below.</small>
+              </div>
+              <iframe class="booking-map-iframe" id="booking-map-iframe" src="https://maps.google.com/maps?q=27.7172,85.3240&z=14&output=embed" title="Glo Nepa Kathmandu Office — Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+
+            <div class="booking-map-caption">
+              <div>
+                <strong>Glo Nepa Group Pvt. Ltd.</strong>
+                <small>Kathmandu, Nepal · Sun–Fri, 10:00–17:00 NPT</small>
+              </div>
+              <a class="booking-map-open" href="https://maps.app.goo.gl/77rRExzn4Ujh2Tyz7" target="_blank" rel="noopener noreferrer" data-cursor="MAP ↗">Open map ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="booking-form" id="booking-form">
+          <label>Name<input name="name" autocomplete="name" placeholder="Your full name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+          <label>What would you like to discuss?
+            <select name="topic" required>
+              <option value="" selected disabled>Select a topic</option>
+              <option>Product idea</option>
+              <option>Existing product</option>
+              <option>Engineering support</option>
+              <option>NepoLive seller / partnership</option>
+              <option>AI Model Token Hub early access</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <div class="booking-time">
+            <label>Preferred date<input name="date" id="booking-date" type="date" required></label>
+            <label>Preferred time
+              <select name="time" required>
+                <option value="" selected disabled>Choose a time (NPT)</option>
+                <option>10:00</option><option>11:30</option><option>13:00</option><option>14:30</option><option>16:00</option>
+              </select>
+            </label>
+          </div>
+          <button class="button button-dark" type="submit">Request a time <span>↗</span></button>
+          <p class="booking-note" id="booking-status" role="status">We’ll confirm your appointment by email.</p>
+        </form>
+      </section>
+
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#home" data-route="home" aria-label="Glo Nepa Group Pvt. Ltd. home">
+            <svg class="brand-svg" viewBox="0 0 236 48" aria-hidden="true"><use href="glonepa_brand_assets.svg#glonepa-logo"/></svg>
+          </a>
+          <p>Software designed and engineered in Kathmandu, Nepal.</p>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="#services" data-route="home" data-scroll="services">Services</a>
+          <a href="#work" data-route="home" data-scroll="work">Work</a>
+          <a href="#studio" data-route="home" data-scroll="studio">Studio</a>
+          <a href="#team" data-route="team">Team portfolio ↗</a>
+          <a href="#blog" data-route="blog">Blog ↗</a>
+          <a href="#admin" data-route="admin">Admin panel ↗</a>
+        </div>
+        <div>
+          <h5>Products</h5>
+          <a href="#nepolive" data-route="nepolive">NepoLive ↗</a>
+          <a href="#nepolive" data-route="nepolive">Seller Studio ↗</a>
+          <a href="#contact" data-route="home" data-scroll="contact">AI Model Token Hub</a>
+        </div>
+        <div>
+          <h5>Visit</h5>
+          <p>Kathmandu, Nepal</p>
+          <a class="map-link" href="https://maps.app.goo.gl/77rRExzn4Ujh2Tyz7" target="_blank" rel="noopener noreferrer" data-cursor="MAP ↗">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.686-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.314 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
+            <span>Google Maps ↗</span>
+          </a>
+          <a href="mailto:hello@glonepa.com">hello@glonepa.com</a>
+        </div>
+      </div>
+      <div class="footer-base mono">
+        <span>© 2026 Glo Nepa Group Pvt. Ltd. · Est. 2025</span>
+        <span>Kathmandu, Nepal · 27° 43′ N / 85° 19′ E</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       PAGE 2: NEPOLIVE (Dedicated Video Commerce Page)
+       ======================================================================== -->
+  <div class="page-view" id="view-nepolive" data-view="nepolive" data-active-scene="0">
+    <div class="nlp-bg-stage" aria-hidden="true">
+      <div class="nlp-orb nlp-orb-1"></div>
+      <div class="nlp-orb nlp-orb-2"></div>
+      <div class="nlp-orb nlp-orb-3"></div>
+      <div class="nlp-beam nlp-beam-h nlp-beam-h1"></div>
+      <div class="nlp-beam nlp-beam-h nlp-beam-h2"></div>
+      <div class="nlp-beam nlp-beam-v nlp-beam-v1"></div>
+      <div class="nlp-beam nlp-beam-v nlp-beam-v2"></div>
+      <canvas class="nlp-bg-canvas" id="nlp-bg-canvas"></canvas>
+    </div>
+
+    <main>
+      <header class="nlp-hero shell">
+        <div class="nlp-meta mono">
+          <span><strong>NepoLive</strong> by Glo Nepa</span>
+          <span>Short Video · Live Commerce</span>
+          <span>All 7 Provinces · Nepal</span>
+          <span class="nlp-meta-right">
+            <span>iOS · Android</span>
+          </span>
+        </div>
+
+        <div class="nlp-hero-grid">
+          <div class="nlp-hero-copy">
+            <span class="mono nlp-kicker"><i></i> Built for Nepal’s sellers &amp; buyers</span>
+            <h1>
+              <span class="line-mask"><span style="--line-delay:40ms">Watch it live.</span></span>
+              <span class="line-mask"><span style="--line-delay:140ms"><em>Buy it in</em></span></span>
+              <span class="line-mask"><span style="--line-delay:240ms">one tap.</span></span>
+            </h1>
+            <p class="nlp-description reveal">
+              <strong>NepoLive</strong> brings short-form video demos, interactive seller livestreams, local digital wallets, and nationwide parcel tracking into a single calm app. See every fabric, size, and detail before you check out without leaving the stream.
+            </p>
+
+            <div class="store-actions reveal" role="group" aria-label="Download NepoLive">
+              <button type="button" class="store-btn store-btn-dark" data-store="App Store">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.365 1.43c0 1.14-.46 2.23-1.2 3.04-.79.86-2.06 1.52-3.19 1.43-.14-1.1.41-2.27 1.18-3.07.82-.85 2.16-1.48 3.21-1.4zm4.31 15.65c-.35.8-.76 1.53-1.27 2.21-.68.92-1.24 1.55-1.67 1.88-.67.53-1.39.8-2.16.82-.55 0-1.22-.16-1.99-.48-.78-.31-1.49-.47-2.15-.47-.69 0-1.42.16-2.2.47-.78.32-1.41.49-1.9.51-.74.03-1.48-.26-2.22-.86-.48-.37-1.06-1.03-1.74-1.97-.74-1.02-1.35-2.2-1.82-3.54-.51-1.45-.77-2.86-.77-4.22 0-1.56.39-2.9 1.18-4.01.62-.89 1.44-1.59 2.47-2.1 1.03-.51 2.14-.78 3.34-.8.65 0 1.51.2 2.57.59 1.06.4 1.74.6 2.04.6.22 0 .97-.24 2.24-.71 1.21-.44 2.23-.62 3.07-.56 2.27.18 3.98 1.08 5.12 2.7-2.03 1.23-3.03 2.95-3.01 5.16.02 1.72.64 3.15 1.87 4.29.56.53 1.21.94 1.95 1.23-.16.46-.33.9-.53 1.32z"/></svg>
+                <span><small>Download on the</small><strong>App Store</strong></span>
+              </button>
+              <button type="button" class="store-btn store-btn-line" data-store="Google Play">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.5.24-.94.61-1.22zm11.24 11.24l2.92 2.92-11.98 6.82 9.06-9.74zm4.1-2.33l2.22 1.27c.74.42.74 1.58 0 2l-2.22 1.26-3.17-3.17 3.17-3.16zm-4.1-1.78L5.79 1.2l11.98 6.82-2.92 2.92z"/></svg>
+                <span><small>Get it on</small><strong>Google Play</strong></span>
+              </button>
+            </div>
+
+            <div class="nlp-footnote mono reveal">
+              <span>eSewa · Khalti · Fonepay QR · COD</span>
+              <span>·</span>
+              <span>Verified local shops</span>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Phone Walkthrough -->
+          <div class="nlp-stage-wrap reveal" id="nl-stage">
+            <div class="nlp-orbital-ring" aria-hidden="true"></div>
+            <div class="nlp-phone" id="nlp-phone" aria-label="Interactive preview of NepoLive app features">
+              <div class="nlp-glare" id="nlp-glare" aria-hidden="true"></div>
+              <div class="nlp-phone-notch"></div>
+              <div class="nlp-phone-status">
+                <span id="phone-clock">9:41</span>
+                <span>5G · ▮</span>
+              </div>
+              <div class="nlp-phone-tabs">
+                <span>Following</span>
+                <strong>For You</strong>
+                <span>Live</span>
+              </div>
+
+              <div class="nlp-screen" id="nlp-screen" data-cursor="TAP ♥">
+                <!-- Scene 0: Shoppable Short Video -->
+                <div class="nlp-scene is-active" data-scene="0">
+                  <div class="nlp-backdrop nlp-bg-feed">
+                    <div class="nlp-shimmer"></div>
+                    <div class="nlp-visual-tag mono"><span class="nlp-eq"><i></i><i></i><i></i></span> SHORT VIDEO · 0:18</div>
+                    <div class="nlp-visual-title">PASHMINA<br>STUDIO</div>
+                    <svg class="nlp-video-art" viewBox="0 0 170 130" fill="none" aria-hidden="true">
+                      <path d="M12 104 Q56 18 104 68 T162 24" stroke="rgba(199,215,247,.55)" stroke-width="1.5"/>
+                      <path d="M8 118 Q64 42 110 88 T166 44" stroke="rgba(199,215,247,.25)" stroke-width="1"/>
+                      <circle cx="104" cy="68" r="5" fill="#fff"/>
+                    </svg>
+                  </div>
+                  <div class="nlp-rail">
+                    <div class="nlp-avatar"></div>
+                    <button type="button" class="nlp-like-btn" aria-label="Like video">♥<small>18.2k</small></button>
+                    <span class="nlp-rail-stat">◯<small>1.1k</small></span>
+                    <span class="nlp-rail-stat">↗<small>Share</small></span>
+                  </div>
+                  <div class="nlp-caption">
+                    <b>@pashmina.house</b>
+                    <p>Hand-loomed in Patan. Tap the pinned card to pick your color.</p>
+                  </div>
+                  <div class="nlp-product-dock">
+                    <div class="nlp-thumb">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    </div>
+                    <div class="nlp-prod-info">
+                      <strong>Pure Cashmere Shawl</strong>
+                      <span>रु 3,450 <s>रु 4,900</s> <em>−30%</em></span>
+                    </div>
+                    <button type="button" class="nlp-buy-btn">Add</button>
+                  </div>
+                </div>
+
+                <!-- Scene 1: Live Drop -->
+                <div class="nlp-scene" data-scene="1">
+                  <div class="nlp-backdrop nlp-bg-live">
+                    <div class="nlp-live-header">
+                      <span class="nlp-live-pill"><i></i> LIVE</span>
+                      <span class="nlp-viewer-pill">2.4k watching</span>
+                    </div>
+                    <div class="nlp-flash-banner">
+                      <span class="mono">FLASH DROP · 14 LEFT</span>
+                      <strong id="nlp-countdown">04:59</strong>
+                    </div>
+                    <div class="nlp-stock-bar"><i></i></div>
+                    <div class="nlp-visual-title">ANNAPURNA<br>LIVE DROP</div>
+                  </div>
+                  <div class="nlp-live-chat" id="nlp-live-chat" aria-live="off">
+                    <p><b>sita_k</b> Size M available?</p>
+                    <p><b>bikash.r</b> Just ordered 2!</p>
+                    <p><b>anu_pkr</b> Pokhara delivery kati din?</p>
+                  </div>
+                  <div class="nlp-product-dock">
+                    <div class="nlp-thumb">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/></svg>
+                    </div>
+                    <div class="nlp-prod-info">
+                      <strong>800FP Trek Down Jacket</strong>
+                      <span>रु 8,999 <s>रु 11,500</s> <em>LIVE</em></span>
+                    </div>
+                    <button type="button" class="nlp-buy-btn">Claim</button>
+                  </div>
+                </div>
+
+                <!-- Scene 2: Nepal Payments Checkout -->
+                <div class="nlp-scene" data-scene="2">
+                  <div class="nlp-backdrop nlp-bg-pay">
+                    <div class="nlp-visual-tag mono">INSTANT CHECKOUT</div>
+                    <div class="nlp-checkout-sheet">
+                      <div class="nlp-sheet-handle"></div>
+                      <div class="nlp-sheet-head">
+                        <span>Order Summary</span>
+                        <strong>रु 3,450</strong>
+                      </div>
+                      <div class="nlp-qr-strip">
+                        <div class="nlp-qr-box" aria-hidden="true"></div>
+                        <small><strong>Scan or tap wallet</strong><br>Verified seller protection included</small>
+                      </div>
+                      <div class="nlp-pay-grid">
+                        <span class="nlp-pay-chip is-selected">eSewa</span>
+                        <span class="nlp-pay-chip">Khalti</span>
+                        <span class="nlp-pay-chip">Fonepay QR</span>
+                        <span class="nlp-pay-chip">Cash on Delivery</span>
+                      </div>
+                      <div class="nlp-pay-confirm">
+                        <span class="nlp-check-ring">
+                          <svg class="nlp-check-svg" viewBox="0 0 24 24"><polyline points="5 13 10 18 19 7"/></svg>
+                        </span>
+                        <div>
+                          <strong>Order Confirmed</strong>
+                          <small>No tab switching · Instant receipt</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scene 3: 7-Province Delivery Tracker -->
+                <div class="nlp-scene" data-scene="3">
+                  <div class="nlp-backdrop nlp-bg-track">
+                    <div class="nlp-visual-tag mono">7-PROVINCE DELIVERY</div>
+                    <div class="nlp-track-card">
+                      <div class="nlp-track-top">
+                        <span class="mono">PARCEL #NL-4092</span>
+                        <strong>In Transit</strong>
+                      </div>
+                      <svg class="nlp-route-svg" viewBox="0 0 240 76" aria-hidden="true">
+                        <path class="m-base" d="M16 58 Q74 12, 128 38 T224 20"/>
+                        <path class="m-flow" d="M16 58 Q74 12, 128 38 T224 20"/>
+                        <circle cx="16" cy="58" r="4.5" fill="#b7ccf5"/>
+                        <circle cx="128" cy="38" r="5" fill="#fff"/>
+                        <circle cx="224" cy="20" r="4" fill="none" stroke="#9fd0ff" stroke-width="2"/>
+                        <text x="8" y="72" fill="#dbe7fc" font-family="DM Mono" font-size="8">PATAN</text>
+                        <text x="114" y="56" fill="#fff" font-family="DM Mono" font-size="8">KTM HUB</text>
+                        <text x="180" y="12" fill="#b7ccf5" font-family="DM Mono" font-size="8">POKHARA</text>
+                      </svg>
+                      <div class="nlp-route-stops">
+                        <div><b>Packed</b><small>Patan Seller Studio</small></div>
+                        <div><b>Dispatched</b><small>Kathmandu Sorting Hub</small></div>
+                        <div><b>Arriving Tomorrow</b><small>Pokhara · Doorstep COD</small></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="nlp-phone-nav">
+                <span class="on">⌂<small>Feed</small></span>
+                <span>◇<small>Shop</small></span>
+                <span class="nlp-create">+</span>
+                <span>▱<small>Bag <b id="nlp-bag-count">0</b></small></span>
+                <span>♙<small>Me</small></span>
+              </div>
+            </div>
+
+            <div class="nlp-stage-controls">
+              <button type="button" class="nlp-scene-nav-btn" id="nlp-prev-scene" aria-label="Previous feature">←</button>
+              <p class="nlp-stage-hint mono">Swipe or double-tap inside the phone</p>
+              <button type="button" class="nlp-scene-nav-btn" id="nlp-next-scene" aria-label="Next feature">→</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Animated Feature Walkthrough Cards -->
+      <section class="nlp-features-section" aria-labelledby="nlp-features-title">
+        <div class="shell">
+          <div class="section-head">
+            <span class="mono">Features / Interactive walkthrough</span>
+            <h2 id="nlp-features-title" class="reveal">From discovery<br><em>to doorstep.</em></h2>
+          </div>
+
+          <div class="nlp-feature-cards" id="nlp-feature-cards">
+            <button type="button" class="nlp-feature-card is-active" data-scene="0" aria-pressed="true">
+              <div class="nlp-card-top">
+                <span class="mono">Short Video</span>
+                <span class="nlp-card-dot"></span>
+              </div>
+              <h3>Shoppable Video Feed</h3>
+              <p>Scroll crisp product demos from creators and verified shops with pricing and variants pinned directly to every clip.</p>
+              <div class="nlp-progress"><i></i></div>
+            </button>
+
+            <button type="button" class="nlp-feature-card" data-scene="1" aria-pressed="false">
+              <div class="nlp-card-top">
+                <span class="mono">Live Drops</span>
+                <span class="nlp-card-dot"></span>
+              </div>
+              <h3>Interactive Live Selling</h3>
+              <p>Ask sellers to show fit, texture, or sizing live while timed flash drops and stock counters update in real time.</p>
+              <div class="nlp-progress"><i></i></div>
+            </button>
+
+            <button type="button" class="nlp-feature-card" data-scene="2" aria-pressed="false">
+              <div class="nlp-card-top">
+                <span class="mono">Nepal Payments</span>
+                <span class="nlp-card-dot"></span>
+              </div>
+              <h3>One-Tap Local Checkout</h3>
+              <p>Complete purchases inside the stream with eSewa, Khalti, Fonepay QR, or Cash on Delivery with buyer protection.</p>
+              <div class="nlp-progress"><i></i></div>
+            </button>
+
+            <button type="button" class="nlp-feature-card" data-scene="3" aria-pressed="false">
+              <div class="nlp-card-top">
+                <span class="mono">Logistics</span>
+                <span class="nlp-card-dot"></span>
+              </div>
+              <h3>Seller Studio &amp; Tracking</h3>
+              <p>Shops film, tag inventory, and print labels from one workspace while buyers follow deliveries across all 7 provinces.</p>
+              <div class="nlp-progress"><i></i></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deep Navy Download CTA -->
+      <section class="nlp-download-cta shell">
+        <div class="nlp-cta-box reveal">
+          <div>
+            <span class="mono">Get the app / Free on iOS &amp; Android</span>
+            <h2>Start watching.<br><em>Start shopping.</em></h2>
+            <p>Download NepoLive to discover independent Nepali sellers, or launch your Seller Studio in minutes.</p>
+          </div>
+          <div class="store-actions">
+            <button type="button" class="store-btn store-btn-light" data-store="App Store">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.365 1.43c0 1.14-.46 2.23-1.2 3.04-.79.86-2.06 1.52-3.19 1.43-.14-1.1.41-2.27 1.18-3.07.82-.85 2.16-1.48 3.21-1.4zm4.31 15.65c-.35.8-.76 1.53-1.27 2.21-.68.92-1.24 1.55-1.67 1.88-.67.53-1.39.8-2.16.82-.55 0-1.22-.16-1.99-.48-.78-.31-1.49-.47-2.15-.47-.69 0-1.42.16-2.2.47-.78.32-1.41.49-1.9.51-.74.03-1.48-.26-2.22-.86-.48-.37-1.06-1.03-1.74-1.97-.74-1.02-1.35-2.2-1.82-3.54-.51-1.45-.77-2.86-.77-4.22 0-1.56.39-2.9 1.18-4.01.62-.89 1.44-1.59 2.47-2.1 1.03-.51 2.14-.78 3.34-.8.65 0 1.51.2 2.57.59 1.06.4 1.74.6 2.04.6.22 0 .97-.24 2.24-.71 1.21-.44 2.23-.62 3.07-.56 2.27.18 3.98 1.08 5.12 2.7-2.03 1.23-3.03 2.95-3.01 5.16.02 1.72.64 3.15 1.87 4.29.56.53 1.21.94 1.95 1.23-.16.46-.33.9-.53 1.32z"/></svg>
+              <span><small>Download on the</small><strong>App Store</strong></span>
+            </button>
+            <button type="button" class="store-btn store-btn-ghost" data-store="Google Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.5.24-.94.61-1.22zm11.24 11.24l2.92 2.92-11.98 6.82 9.06-9.74zm4.1-2.33l2.22 1.27c.74.42.74 1.58 0 2l-2.22 1.26-3.17-3.17 3.17-3.16zm-4.1-1.78L5.79 1.2l11.98 6.82-2.92 2.92z"/></svg>
+              <span><small>Get it on</small><strong>Google Play</strong></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell dev-footer">
+      <a class="brand" href="#home" data-route="home" aria-label="Glo Nepa Group Pvt. Ltd. home">
+        <svg class="brand-svg" viewBox="0 0 236 48" aria-hidden="true"><use href="glonepa_brand_assets.svg#glonepa-logo"/></svg>
+      </a>
+      <span class="mono">NepoLive · Built in <a class="footer-loc-link" href="https://maps.app.goo.gl/77rRExzn4Ujh2Tyz7" target="_blank" rel="noopener noreferrer" data-cursor="MAP ↗">Kathmandu ↗</a> by Glo Nepa Group Pvt. Ltd.</span>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       PAGE 3: DEDICATED TEAM & ENGINEERING PORTFOLIO
+       ======================================================================== -->
+  <div class="page-view" id="view-team" data-view="team">
+    <main>
+      <div class="dev-hero-wrap">
+        <canvas class="team-net-canvas" id="team-net-canvas" aria-hidden="true"></canvas>
+
+        <header class="dev-hero shell">
+          <div class="meta mono">
+            <span><strong>Glo Nepa</strong> Engineering</span>
+            <span>Product · Systems · Design</span>
+            <span>Kathmandu, Nepal</span>
+            <span class="meta-time">Team Portfolio</span>
+          </div>
+          <h1>
+            <span class="line-mask"><span style="--line-delay:40ms">People who</span></span>
+            <span class="line-mask"><span style="--line-delay:140ms"><em>design, build</em></span></span>
+            <span class="line-mask"><span style="--line-delay:240ms">and ship.</span></span>
+          </h1>
+          <div class="dev-hero-bottom reveal" style="--delay:90ms">
+            <p>A focused Kathmandu team combining frontend craft, dependable backend systems, and practical product delivery. Click any profile below to inspect their focus and tools.</p>
+            <span class="mono">03 Sample profiles · Interactive directory</span>
+          </div>
+        </header>
+      </div>
+
+      <section class="dev-section shell" aria-labelledby="team-directory-title">
+        <div class="dev-section-heading reveal">
+          <span class="mono">Directory / Filter by discipline</span>
+          <h2 id="team-directory-title">Core <em>builders.</em></h2>
+        </div>
+
+        <div class="team-filters reveal" role="group" aria-label="Filter team members by role">
+          <button type="button" class="team-filter-btn is-active" data-filter="all">All</button>
+          <button type="button" class="team-filter-btn" data-filter="frontend">Frontend</button>
+          <button type="button" class="team-filter-btn" data-filter="backend">Backend</button>
+          <button type="button" class="team-filter-btn" data-filter="product">Product</button>
+        </div>
+
+        <div class="dev-team-list reveal">
+          <button type="button" class="dev-team-row" data-role="frontend" data-profile="asha" data-cursor="VIEW BIO">
+            <span class="dev-avatar">AR</span>
+            <span><strong>Asha Rai</strong><small>Frontend engineer</small></span>
+            <span class="dev-team-focus">Frontend systems, accessibility, mobile web</span>
+            <span class="dev-status-tag">Profile ↗</span>
+          </button>
+
+          <button type="button" class="dev-team-row" data-role="backend" data-profile="milan" data-cursor="VIEW BIO">
+            <span class="dev-avatar">MS</span>
+            <span><strong>Milan Shrestha</strong><small>Backend engineer</small></span>
+            <span class="dev-team-focus">APIs, payments, cloud &amp; data systems</span>
+            <span class="dev-status-tag">Profile ↗</span>
+          </button>
+
+          <button type="button" class="dev-team-row" data-role="product" data-profile="nima" data-cursor="VIEW BIO">
+            <span class="dev-avatar">NG</span>
+            <span><strong>Nima Gurung</strong><small>Product engineer</small></span>
+            <span class="dev-team-focus">Prototyping, full stack, product delivery</span>
+            <span class="dev-status-tag">Profile ↗</span>
+          </button>
+        </div>
+        <p class="developer-disclaimer mono">Sample profiles for layout demonstration — click any row to open skills modal.</p>
+      </section>
+
+      <section class="dev-section shell" aria-labelledby="team-projects-title">
+        <div class="dev-section-heading reveal">
+          <span class="mono">Shipped &amp; active / Engineering tracks</span>
+          <h2 id="team-projects-title">What we’re <em>building.</em></h2>
+        </div>
+
+        <div class="dev-project-list reveal">
+          <article class="dev-project">
+            <div>
+              <h3>NepoLive <span class="dev-status-tag">Live Commerce</span></h3>
+              <p>Short-form shoppable video, live seller broadcasts, instant local wallet checkout, and 7-province parcel tracking.</p>
+            </div>
+            <a class="mono" href="#nepolive" data-route="nepolive" data-cursor="OPEN ↗">Open app ↗</a>
+          </article>
+
+          <article class="dev-project">
+            <div>
+              <h3>AI Model Token Hub <span class="dev-status-tag">Building</span></h3>
+              <p>Unified API routing, live token metering, and NPR/USD top-ups across reasoning, multimodal, and embedding models.</p>
+            </div>
+            <span class="mono">Early Access · 2026</span>
+          </article>
+
+          <article class="dev-project">
+            <div>
+              <h3>Partner Commerce &amp; Fintech Platforms <span class="dev-status-tag">Ongoing</span></h3>
+              <p>Custom mobile apps, QR merchant settlement APIs, clinic scheduling networks, and real-time fleet logistics dashboards.</p>
+            </div>
+            <a class="mono" href="#contact" data-route="home" data-scroll="contact">Book call ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="dev-section shell" aria-labelledby="team-practice-title">
+        <div class="dev-section-heading reveal">
+          <span class="mono">Culture / How we work</span>
+          <h2 id="team-practice-title">Our <em>engineering</em> practice.</h2>
+        </div>
+
+        <div class="dev-practice-grid reveal">
+          <div>
+            <p class="studio-lead">We prefer small, senior-minded teams with direct ownership from architecture sketch to production uptime. Every product decision stays close to real users and real bandwidth conditions across Nepal.</p>
+            <div class="studio-actions">
+              <a class="button button-dark" href="#contact" data-route="home" data-scroll="contact">Start a project <span>↗</span></a>
+              <a class="button button-line" href="#blog" data-route="blog">Read engineering blog <span>↗</span></a>
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt class="mono">Stack &amp; tooling</dt>
+              <dd>TypeScript, React, Node.js, PostgreSQL, modern mobile platforms, and automated cloud CI/CD.</dd>
+            </div>
+            <div>
+              <dt class="mono">Cadence</dt>
+              <dd>Weekly working builds, clear release notes, and measurable performance budgets.</dd>
+            </div>
+            <div>
+              <dt class="mono">Base</dt>
+              <dd>Kathmandu, Nepal · Working across NPT with local and global partners.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell dev-footer">
+      <a class="brand" href="#home" data-route="home" aria-label="Glo Nepa Group Pvt. Ltd. home">
+        <svg class="brand-svg" viewBox="0 0 236 48" aria-hidden="true"><use href="glonepa_brand_assets.svg#glonepa-logo"/></svg>
+      </a>
+      <span class="mono">Engineering in <a class="footer-loc-link" href="https://maps.app.goo.gl/77rRExzn4Ujh2Tyz7" target="_blank" rel="noopener noreferrer" data-cursor="MAP ↗">Kathmandu ↗</a> · Glo Nepa Group Pvt. Ltd.</span>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       PAGE 4: DEDICATED BLOG PAGE (Separate page from landing page)
+       ======================================================================== -->
+  <div class="page-view" id="view-blog" data-view="blog">
+    <main>
+      <div class="blog-hero-wrap">
+        <canvas class="blog-bg-canvas" id="blog-bg-canvas" aria-hidden="true"></canvas>
+
+        <header class="blog-hero shell">
+          <div class="nlp-meta mono">
+            <span><strong>Glo Nepa</strong> Journal</span>
+            <span>Engineering · Design · Payments</span>
+            <span>Kathmandu, Nepal</span>
+            <span class="nlp-meta-right">
+              <span>06 Articles</span>
+            </span>
+          </div>
+
+          <h1>
+            <span class="line-mask"><span style="--line-delay:40ms">Notes from</span></span>
+            <span class="line-mask"><span style="--line-delay:140ms"><em>building software</em></span></span>
+            <span class="line-mask"><span style="--line-delay:240ms">in Nepal.</span></span>
+          </h1>
+          <div class="blog-hero-bottom reveal" style="--delay:90ms">
+            <p>Architecture write-ups, payment reliability lessons, typography notes, and product logs straight from our Kathmandu studio.</p>
+            <span class="mono">Updated monthly · Sample editorial entries</span>
+          </div>
+        </header>
+      </div>
+
+      <!-- Featured Blog Story -->
+      <section class="blog-featured-section shell" aria-label="Featured article">
+        <button type="button" class="blog-featured reveal" data-article="low-bandwidth-live" data-cursor="READ ↗">
+          <div class="blog-featured-art">
+            <span class="blog-featured-badge">★ Featured · Engineering</span>
+            <svg class="blog-featured-svg" viewBox="0 0 420 150" fill="none" aria-hidden="true">
+              <path d="M0 116 C64 40, 128 134, 198 62 S328 18, 420 74" stroke="rgba(199,215,247,.75)" stroke-width="2"/>
+              <path d="M0 132 C72 68, 136 144, 212 88 S338 48, 420 100" stroke="rgba(110,133,183,.5)" stroke-width="1.4" stroke-dasharray="5 5"/>
+              <circle cx="198" cy="62" r="6" fill="#fff"/>
+              <circle cx="318" cy="40" r="4.5" fill="#9fd0ff"/>
+              <circle cx="96" cy="96" r="4" fill="#c7d7f7"/>
+            </svg>
+            <div class="blog-featured-meta-bot">
+              <span>DEC 10, 2026</span>
+              <span>6 MIN READ</span>
+            </div>
+          </div>
+          <div class="blog-featured-copy">
+            <span class="mono">NepoLive · Streaming Systems</span>
+            <h2>Building low-bandwidth live video commerce for Nepal</h2>
+            <p>How we keep product cards, live chat, and checkout responsive on fluctuating mobile connections from Kathmandu to Pokhara and Biratnagar without draining mid-range Android batteries.</p>
+            <span class="blog-read-cue">Read full article <span>→</span></span>
+          </div>
+        </button>
+      </section>
+
+      <!-- Filterable Article Archive -->
+      <section class="blog-grid-section shell" aria-labelledby="blog-archive-title">
+        <div class="blog-toolbar reveal">
+          <div class="blog-filters" role="group" aria-label="Filter articles by topic">
+            <button type="button" class="blog-filter-btn is-active" data-blog-cat="all">All</button>
+            <button type="button" class="blog-filter-btn" data-blog-cat="engineering">Engineering</button>
+            <button type="button" class="blog-filter-btn" data-blog-cat="architecture">Architecture</button>
+            <button type="button" class="blog-filter-btn" data-blog-cat="payments">Payments</button>
+            <button type="button" class="blog-filter-btn" data-blog-cat="design">Design</button>
+            <button type="button" class="blog-filter-btn" data-blog-cat="studio">Studio</button>
+          </div>
+          <input type="search" class="blog-search" id="blog-search" placeholder="Search articles…" aria-label="Search blog articles">
+        </div>
+
+        <h2 id="blog-archive-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">All journal articles</h2>
+
+        <div class="blog-grid reveal" id="blog-grid">
+          <button type="button" class="blog-card" data-blog-cat="architecture" data-search="ai model token hub routing npr usd local billing api" data-article="ai-token-hub" data-cursor="READ ↗">
+            <div class="blog-card-cover tone-navy">
+              <svg viewBox="0 0 320 158" fill="none" aria-hidden="true">
+                <circle cx="240" cy="60" r="68" stroke="rgba(199,215,247,.25)" stroke-width="1.2"/>
+                <path d="M24 128 L120 72 L240 60 L296 112" stroke="rgba(199,215,247,.5)" stroke-width="1.4" stroke-dasharray="4 5"/>
+                <circle cx="120" cy="72" r="4" fill="#9fd0ff"/>
+                <circle cx="240" cy="60" r="6" fill="#fff"/>
+              </svg>
+              <span class="blog-card-cat">Architecture</span>
+              <span class="blog-card-time">5 MIN</span>
+            </div>
+            <div class="blog-card-body">
+              <h3>Designing the AI Model Token Hub for local teams</h3>
+              <p>Unified API routing, transparent per-project metering, and NPR/USD billing without juggling five separate keys.</p>
+              <div class="blog-card-foot"><span>NOV 24, 2026</span><strong>Read →</strong></div>
+            </div>
+          </button>
+
+          <button type="button" class="blog-card" data-blog-cat="payments" data-search="esewa khalti fonepay webhooks idempotent ledger fintech" data-article="idempotent-payments" data-cursor="READ ↗">
+            <div class="blog-card-cover tone-slate">
+              <svg viewBox="0 0 320 158" fill="none" aria-hidden="true">
+                <rect x="40" y="34" width="110" height="72" rx="10" stroke="rgba(4,21,98,.26)" stroke-width="1.4"/>
+                <rect x="170" y="54" width="110" height="72" rx="10" stroke="rgba(4,21,98,.22)" stroke-width="1.4" stroke-dasharray="4 4"/>
+              </svg>
+              <span class="blog-card-cat">Payments</span>
+              <span class="blog-card-time">7 MIN</span>
+            </div>
+            <div class="blog-card-body">
+              <h3>Idempotent payment webhooks with eSewa, Khalti &amp; Fonepay</h3>
+              <p>Handling slow callbacks, duplicate retries, and clean ledger reconciliation during high-traffic flash drops.</p>
+              <div class="blog-card-foot"><span>OCT 18, 2026</span><strong>Read →</strong></div>
+            </div>
+          </button>
+
+          <button type="button" class="blog-card" data-blog-cat="design" data-search="typography motion poppins brand identity android" data-article="typography-motion" data-cursor="READ ↗">
+            <div class="blog-card-cover">
+              <svg viewBox="0 0 320 158" fill="none" aria-hidden="true">
+                <text x="164" y="122" fill="rgba(4,21,98,.09)" font-family="Poppins, sans-serif" font-weight="600" font-size="112">Aa</text>
+              </svg>
+              <span class="blog-card-cat">Design</span>
+              <span class="blog-card-time">4 MIN</span>
+            </div>
+            <div class="blog-card-body">
+              <h3>Why Kathmandu deserves deliberate typography &amp; motion</h3>
+              <p>Pairing Poppins with disciplined visual restraint and GPU-only transitions that remain silky on everyday phones.</p>
+              <div class="blog-card-foot"><span>SEP 29, 2026</span><strong>Read →</strong></div>
+            </div>
+          </button>
+
+          <button type="button" class="blog-card" data-blog-cat="engineering" data-search="logistics parcel tracking 7 provinces cod courier timeline" data-article="province-tracking" data-cursor="READ ↗">
+            <div class="blog-card-cover tone-slate">
+              <svg viewBox="0 0 320 158" fill="none" aria-hidden="true">
+                <path d="M26 122 C96 112, 128 42, 206 64 T294 34" stroke="rgba(4,21,98,.32)" stroke-width="2" stroke-dasharray="5 5"/>
+                <circle cx="26" cy="122" r="5" fill="#041562"/>
+                <circle cx="176" cy="58" r="6" fill="#3a4e8c"/>
+                <circle cx="294" cy="34" r="5" fill="#041562"/>
+              </svg>
+              <span class="blog-card-cat">Engineering</span>
+              <span class="blog-card-time">5 MIN</span>
+            </div>
+            <div class="blog-card-body">
+              <h3>Shipping 7-province parcel tracking without guesswork</h3>
+              <p>Turning fragmented courier scans and doorstep COD handoffs into a clear, trustworthy customer timeline.</p>
+              <div class="blog-card-foot"><span>AUG 14, 2026</span><strong>Read →</strong></div>
+            </div>
+          </button>
+
+          <button type="button" class="blog-card" data-blog-cat="studio" data-search="weekly cadence team process release notes pods kathmandu" data-article="weekly-cadence" data-cursor="READ ↗">
+            <div class="blog-card-cover tone-navy">
+              <svg viewBox="0 0 320 158" fill="none" aria-hidden="true">
+                <path d="M0 98 H320 M0 62 H320 M80 0 V158 M200 0 V158" stroke="rgba(199,215,247,.18)" stroke-width="1"/>
+                <circle cx="200" cy="62" r="14" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
+              </svg>
+              <span class="blog-card-cat">Studio</span>
+              <span class="blog-card-time">4 MIN</span>
+            </div>
+            <div class="blog-card-body">
+              <h3>Inside our weekly build cadence at Glo Nepa</h3>
+              <p>Why we work in small senior-minded pods, review running software every Friday, and write honest release notes.</p>
+              <div class="blog-card-foot"><span>JUL 22, 2026</span><strong>Read →</strong></div>
+            </div>
+          </button>
+
+          <button type="button" class="blog-card" data-blog-cat="engineering" data-search="low bandwidth video streaming hls adaptive bitrate nepolive" data-article="low-bandwidth-live" data-cursor="READ ↗">
+            <div class="blog-card-cover">
+              <svg viewBox="0 0 320 158" fill="none" aria-hidden="true">
+                <path d="M24 118 Q92 26 164 84 T296 36" stroke="rgba(4,21,98,.26)" stroke-width="2"/>
+                <circle cx="164" cy="84" r="5" fill="#041562"/>
+              </svg>
+              <span class="blog-card-cat">Engineering</span>
+              <span class="blog-card-time">6 MIN</span>
+            </div>
+            <div class="blog-card-body">
+              <h3>Adaptive bitrates for smooth live drops on mobile data</h3>
+              <p>A closer look at how NepoLive decouples video buffering from real-time cart claims and price updates.</p>
+              <div class="blog-card-foot"><span>DEC 10, 2026</span><strong>Read →</strong></div>
+            </div>
+          </button>
+
+          <div class="blog-empty" id="blog-empty">No articles match your filter yet. Try clearing the search or picking <strong>All</strong>.</div>
+        </div>
+
+        <!-- Newsletter Subscription Card -->
+        <div class="blog-newsletter reveal" id="blog-newsletter-card">
+          <div>
+            <span class="mono">Monthly dispatch / Zero spam</span>
+            <h2>Get new posts <em>in your inbox.</em></h2>
+            <p>Short engineering write-ups and product releases from Kathmandu, once a month. Subscribers also unlock Reader Q&amp;A below.</p>
+          </div>
+          <form class="blog-newsletter-form" id="blog-newsletter-form">
+            <input type="email" name="email" placeholder="you@company.com" aria-label="Email address" required>
+            <button type="submit" class="button" style="background:#fff;color:var(--navy)">Subscribe <span>↗</span></button>
+            <p class="blog-newsletter-status" id="blog-newsletter-status" role="status"></p>
+          </form>
+        </div>
+
+        <!-- Reader Q&A Section (Subscribe to ask · Sign in with @glonepa.com to reply) -->
+        <section class="blog-qa-section reveal" id="blog-qa" aria-labelledby="blog-qa-title">
+          <div class="blog-qa-head">
+            <div>
+              <span class="mono">Reader Q&amp;A / Ask the studio</span>
+              <h2 id="blog-qa-title">Questions from <em>subscribers.</em></h2>
+              <p>Subscribe to our newsletter to ask a question. The Glo Nepa team reviews and publishes official replies from the Admin Console.</p>
+            </div>
+            <span class="mono" style="color:var(--faint)">Official answers are published by the team from the Admin Console.</span>
+          </div>
+
+          <!-- Question Composer (Locked until Newsletter Subscription) -->
+          <div class="qa-composer-card" id="qa-composer-card">
+            <div class="qa-lock-state" id="qa-lock-state">
+              <div class="qa-lock-copy">
+                <span class="qa-lock-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <div>
+                  <h3>Subscribe to the newsletter to ask a question</h3>
+                  <p>Enter your email in the newsletter box above to unlock the question form. Existing Q&amp;A threads stay open to read anytime.</p>
+                </div>
+              </div>
+              <button type="button" class="button button-dark" id="qa-scroll-subscribe-btn">Subscribe above <span>↑</span></button>
+            </div>
+
+            <div id="qa-unlocked-state" hidden>
+              <div class="qa-composer-top">
+                <span class="qa-sub-badge"><i></i> <span id="qa-sub-email-label">Subscribed</span></span>
+                <button type="button" class="qa-change-sub" id="qa-change-sub-btn">Change subscriber</button>
+              </div>
+              <form class="qa-composer-form" id="qa-question-form">
+                <div class="qa-composer-row">
+                  <label>Display name
+                    <input type="text" name="author" id="qa-author-input" placeholder="Your name" maxlength="60" required>
+                  </label>
+                  <label>Topic
+                    <select name="topic" id="qa-topic-select" required>
+                      <option value="Engineering">Engineering</option>
+                      <option value="Architecture">Architecture</option>
+                      <option value="Payments">Payments</option>
+                      <option value="Design">Design</option>
+                      <option value="Studio">Studio</option>
+                      <option value="NepoLive">NepoLive</option>
+                    </select>
+                  </label>
+                </div>
+                <label>Question title
+                  <input type="text" name="title" placeholder="e.g., How do you handle failed Fonepay QR callbacks?" maxlength="140" required>
+                </label>
+                <label>More context (optional)
+                  <textarea name="body" placeholder="Share any technical detail or scenario so our engineers can give a clear answer." maxlength="600"></textarea>
+                </label>
+                <div class="qa-composer-foot">
+                  <p class="qa-privacy-note">Your email stays private—only your display name and verified subscriber tag appear publicly.</p>
+                  <button type="submit" class="button button-dark">Post question <span>↗</span></button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Q&A Filter Toolbar -->
+          <div class="qa-toolbar">
+            <div class="qa-filters" role="group" aria-label="Filter questions">
+              <button type="button" class="qa-filter-btn is-active" data-qa-filter="all">All</button>
+              <button type="button" class="qa-filter-btn" data-qa-filter="answered">Answered</button>
+              <button type="button" class="qa-filter-btn" data-qa-filter="open">Needs reply</button>
+            </div>
+            <span class="qa-count-label mono" id="qa-count-label">0 Questions</span>
+          </div>
+
+          <!-- Live Questions List -->
+          <div class="qa-list" id="qa-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="shell dev-footer">
+      <a class="brand" href="#home" data-route="home" aria-label="Glo Nepa Group Pvt. Ltd. home">
+        <svg class="brand-svg" viewBox="0 0 236 48" aria-hidden="true"><use href="glonepa_brand_assets.svg#glonepa-logo"/></svg>
+      </a>
+      <span class="mono">Journal · Glo Nepa Group Pvt. Ltd. · <a class="footer-loc-link" href="https://maps.app.goo.gl/77rRExzn4Ujh2Tyz7" target="_blank" rel="noopener noreferrer" data-cursor="MAP ↗">Kathmandu ↗</a></span>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       PAGE 5: COMPANY ADMIN CONSOLE (Team sign-in · Blog Q&A · Meetings)
+       ======================================================================== -->
+  <div class="page-view" id="view-admin" data-view="admin">
+    <main class="shell admin-shell">
+      <!-- Sign-In Gate (shown when not signed in with @glonepa.com) -->
+      <section class="admin-gate" id="admin-auth-gate" aria-labelledby="adm-gate-title">
+        <div class="admin-auth-card">
+          <div class="admin-auth-mark">
+            <svg viewBox="0 0 68 50" aria-hidden="true"><use href="glonepa_brand_assets.svg#glonepa-gn-mark"/></svg>
+            <span class="mono" style="color:var(--slate)">Internal Console</span>
+          </div>
+          <h1 id="adm-gate-title">Company sign in.</h1>
+          <p>Sign in with your verified <strong>@glonepa.com</strong> email to reply to blog questions, review scheduled meetings, approve requests, and track follow-ups.</p>
+
+          <!-- Step 1: Enter Company Email -->
+          <form class="team-auth-form adm-auth-step" id="adm-email-form" novalidate>
+            <label>Company email
+              <input type="email" id="adm-email-input" name="email" placeholder="name@glonepa.com" autocomplete="email" required>
+            </label>
+            <label>Display name (optional)
+              <input type="text" id="adm-name-input" name="name" placeholder="Auto-filled from your directory profile" maxlength="60">
+            </label>
+            <p class="team-auth-error" id="adm-email-error" role="alert"></p>
+            <button type="submit" class="button button-dark">Send verification code <span>→</span></button>
+          </form>
+
+          <!-- Step 2: Simulated 6-digit OTP Verification -->
+          <form class="team-auth-form adm-auth-step" id="adm-otp-form" hidden novalidate>
+            <div class="team-otp-demo">
+              <span>Preview code for <span id="adm-otp-email-label" style="color:var(--navy);font-weight:600"></span>:<br><strong id="adm-otp-code-display">000000</strong></span>
+              <button type="button" class="team-otp-fill" id="adm-otp-fill-btn">Auto-fill code</button>
+            </div>
+            <label>6-digit verification code
+              <input type="text" id="adm-otp-input" inputmode="numeric" maxlength="6" placeholder="Enter 6 digits" autocomplete="one-time-code" required>
+            </label>
+            <p class="team-auth-error" id="adm-otp-error" role="alert"></p>
+            <div class="team-auth-actions">
+              <button type="button" class="team-auth-back" id="adm-back-btn">← Different email</button>
+              <button type="submit" class="button button-dark">Verify &amp; open console <span>↗</span></button>
+            </div>
+          </form>
+
+          <div class="admin-quick-emails" aria-label="Sample company accounts">
+            <span>Preview accounts</span>
+            <button type="button" class="admin-chip-btn" data-fill-email="milan@glonepa.com">milan@glonepa.com</button>
+            <button type="button" class="admin-chip-btn" data-fill-email="asha@glonepa.com">asha@glonepa.com</button>
+            <button type="button" class="admin-chip-btn" data-fill-email="nima@glonepa.com">nima@glonepa.com</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Authenticated Admin Dashboard -->
+      <section class="admin-dashboard" id="admin-dashboard" hidden aria-labelledby="adm-dash-title">
+        <header class="admin-head">
+          <div>
+            <span class="mono">Internal workspace / Kathmandu NPT</span>
+            <h1 id="adm-dash-title">Admin Console.</h1>
+            <p>Manage client bookings, schedule and run internal team meetings, log follow-ups, and answer subscriber questions from the Blog.</p>
+          </div>
+          <div class="admin-head-actions">
+            <button type="button" class="button button-dark" id="adm-header-schedule-btn">Schedule team meeting <span>+</span></button>
+            <div class="admin-user-bar">
+              <span class="admin-user-avatar" id="adm-user-avatar">GN</span>
+              <div class="admin-user-meta">
+                <strong id="adm-user-name">Team Member</strong>
+                <small id="adm-user-email">team@glonepa.com</small>
+              </div>
+              <button type="button" class="button button-line" style="min-height:36px;padding:0 14px;font-size:12px" id="adm-signout-btn">Sign out</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Summary KPIs -->
+        <div class="admin-kpi-grid" aria-label="Workspace overview">
+          <div class="admin-kpi">
+            <span class="mono">Client meetings</span>
+            <strong id="adm-kpi-meetings-total">0</strong>
+            <small id="adm-kpi-meetings-pending">0 pending approval</small>
+          </div>
+          <div class="admin-kpi">
+            <span class="mono">Team meetings</span>
+            <strong id="adm-kpi-team-total">0</strong>
+            <small id="adm-kpi-team-summary">0 upcoming</small>
+          </div>
+          <div class="admin-kpi">
+            <span class="mono">Follow-ups &amp; notes</span>
+            <strong id="adm-kpi-followups">0</strong>
+            <small>Across client &amp; team threads</small>
+          </div>
+          <div class="admin-kpi">
+            <span class="mono">Open blog Q&amp;A</span>
+            <strong id="adm-kpi-qa-open">0</strong>
+            <small id="adm-kpi-qa-summary">0 answered threads</small>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" role="tab" class="admin-tab is-active" data-admin-tab="meetings" aria-selected="true">
+            <span>Client meetings</span>
+            <span class="admin-tab-count" id="adm-tab-count-meetings">0</span>
+          </button>
+          <button type="button" role="tab" class="admin-tab" data-admin-tab="team" aria-selected="false">
+            <span>Team meetings</span>
+            <span class="admin-tab-count" id="adm-tab-count-team">0</span>
+          </button>
+          <button type="button" role="tab" class="admin-tab" data-admin-tab="blog" aria-selected="false">
+            <span>Blog Q&amp;A</span>
+            <span class="admin-tab-count" id="adm-tab-count-blog">0</span>
+          </button>
+          <button type="button" role="tab" class="admin-tab" data-admin-tab="subscribers" aria-selected="false">
+            <span>Subscribers</span>
+            <span class="admin-tab-count" id="adm-tab-count-subs">0</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Client Meetings -->
+        <div class="admin-panel" id="admin-panel-meetings" role="tabpanel">
+          <div class="admin-toolbar">
+            <div class="admin-filters" role="group" aria-label="Filter meetings by status">
+              <button type="button" class="admin-filter-btn is-active" data-adm-meeting-filter="all">All</button>
+              <button type="button" class="admin-filter-btn" data-adm-meeting-filter="pending">Pending</button>
+              <button type="button" class="admin-filter-btn" data-adm-meeting-filter="approved">Approved</button>
+              <button type="button" class="admin-filter-btn" data-adm-meeting-filter="followup">Follow-Up</button>
+              <button type="button" class="admin-filter-btn" data-adm-meeting-filter="declined">Declined</button>
+            </div>
+            <input type="search" class="admin-search" id="adm-meeting-search" placeholder="Search name, email, or topic…" aria-label="Search scheduled meetings">
+          </div>
+          <div class="admin-meeting-list" id="adm-meetings-list" aria-live="polite"></div>
+        </div>
+
+        <!-- Tab 2: Internal Team Meetings (Schedule & Run) -->
+        <div class="admin-panel" id="admin-panel-team" role="tabpanel" hidden>
+          <div class="admin-toolbar">
+            <div class="admin-filters" role="group" aria-label="Filter team meetings by status">
+              <button type="button" class="admin-filter-btn is-active" data-adm-tm-filter="all">All</button>
+              <button type="button" class="admin-filter-btn" data-adm-tm-filter="scheduled">Scheduled</button>
+              <button type="button" class="admin-filter-btn" data-adm-tm-filter="live">In progress</button>
+              <button type="button" class="admin-filter-btn" data-adm-tm-filter="completed">Completed</button>
+              <button type="button" class="admin-filter-btn" data-adm-tm-filter="cancelled">Cancelled</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+              <input type="search" class="admin-search" id="adm-team-search" placeholder="Search title, member, or agenda…" aria-label="Search team meetings">
+              <button type="button" class="button button-dark" style="min-height:40px;padding:0 16px;font-size:12.5px" id="adm-toggle-sched-btn">+ Schedule meeting</button>
+            </div>
+          </div>
+
+          <div class="adm-quick-1on1" aria-label="Quick 1:1 shortcuts">
+            <span class="mono">Quick 1:1:</span>
+            <button type="button" class="admin-chip-btn" data-quick-1on1="asha@glonepa.com">Meet Asha</button>
+            <button type="button" class="admin-chip-btn" data-quick-1on1="milan@glonepa.com">Meet Milan</button>
+            <button type="button" class="admin-chip-btn" data-quick-1on1="nima@glonepa.com">Meet Nima</button>
+          </div>
+
+          <!-- Collapsible Team Meeting Scheduler -->
+          <div class="adm-sched-card" id="adm-team-sched-card" hidden>
+            <div class="adm-sched-head">
+              <div>
+                <span class="mono" style="color:var(--slate)">Internal scheduler / NPT</span>
+                <h2>Schedule a team meeting</h2>
+                <p>Invite Glo Nepa colleagues, attach a room or video link, and launch the live runner when it’s time to meet.</p>
+              </div>
+              <button type="button" class="adm-btn" id="adm-close-sched-btn">Close ✕</button>
+            </div>
+
+            <form class="adm-sched-form" id="adm-team-sched-form" novalidate>
+              <div class="adm-sched-grid">
+                <label>Meeting title
+                  <input type="text" name="title" id="adm-sched-title" placeholder="e.g., Weekly sprint sync or API review" maxlength="100" required>
+                </label>
+                <label>Meeting type
+                  <select name="type" id="adm-sched-type">
+                    <option value="Sprint Sync">Sprint Sync</option>
+                    <option value="1:1 Check-in">1:1 Check-in</option>
+                    <option value="Design Review">Design Review</option>
+                    <option value="Architecture Review">Architecture Review</option>
+                    <option value="Release Planning">Release Planning</option>
+                    <option value="Incident Retro">Incident Retro</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="adm-attendee-group">
+                <div class="adm-attendee-label-row">
+                  <span>Attendees (select team members)</span>
+                  <button type="button" class="qa-change-sub" id="adm-select-all-btn">Select all</button>
+                </div>
+                <div class="adm-attendee-pills" id="adm-sched-attendees"></div>
+                <input type="email" id="adm-sched-extra-email" placeholder="Optional: add another @glonepa.com email" aria-label="Optional extra company email">
+              </div>
+
+              <div class="adm-sched-grid-3">
+                <label>Date
+                  <input type="date" name="date" id="adm-sched-date" required>
+                </label>
+                <label>Time (NPT)
+                  <select name="time" id="adm-sched-time" required>
+                    <option value="09:30">09:30</option>
+                    <option value="10:00">10:00</option>
+                    <option value="10:30" selected>10:30</option>
+                    <option value="11:30">11:30</option>
+                    <option value="13:00">13:00</option>
+                    <option value="14:30">14:30</option>
+                    <option value="15:30">15:30</option>
+                    <option value="16:30">16:30</option>
+                    <option value="17:30">17:30</option>
+                  </select>
+                </label>
+                <label>Duration
+                  <select name="duration" id="adm-sched-duration">
+                    <option value="15">15 min</option>
+                    <option value="30" selected>30 min</option>
+                    <option value="45">45 min</option>
+                    <option value="60">60 min</option>
+                    <option value="90">90 min</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="adm-sched-grid">
+                <label>Format / location
+                  <select name="format" id="adm-sched-format">
+                    <option value="Video call · Google Meet">Video call · Google Meet</option>
+                    <option value="Kathmandu HQ · Studio Room">Kathmandu HQ · Studio Room</option>
+                    <option value="Voice Huddle">Voice Huddle</option>
+                    <option value="Async Standup">Async Standup</option>
+                  </select>
+                </label>
+                <label>Meeting link or room note
+                  <div class="adm-link-row">
+                    <input type="text" name="room" id="adm-sched-room" placeholder="Paste URL or room (optional)">
+                    <button type="button" class="adm-btn" id="adm-gen-link-btn">Generate link</button>
+                  </div>
+                </label>
+              </div>
+
+              <label>Agenda / goals (optional)
+                <textarea name="agenda" id="adm-sched-agenda" placeholder="List decisions to make, PRs to review, or topics to cover…" maxlength="500"></textarea>
+              </label>
+
+              <p class="team-auth-error" id="adm-sched-error" role="alert"></p>
+
+              <div class="adm-sched-actions">
+                <button type="button" class="adm-btn" id="adm-cancel-sched-btn">Cancel</button>
+                <button type="submit" class="button button-dark">Schedule team meeting <span>↗</span></button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-meeting-list" id="adm-team-meetings-list" aria-live="polite"></div>
+        </div>
+
+        <!-- Tab 3: Blog Q&A Replies -->
+        <div class="admin-panel" id="admin-panel-blog" role="tabpanel" hidden>
+          <div class="admin-toolbar">
+            <div class="admin-filters" role="group" aria-label="Filter blog questions">
+              <button type="button" class="admin-filter-btn is-active" data-adm-qa-filter="all">All</button>
+              <button type="button" class="admin-filter-btn" data-adm-qa-filter="open">Needs reply</button>
+              <button type="button" class="admin-filter-btn" data-adm-qa-filter="answered">Answered</button>
+            </div>
+            <a class="button button-line" style="min-height:38px;padding:0 14px;font-size:12px" href="#blog" data-route="blog">Open public Blog <span>↗</span></a>
+          </div>
+          <section class="adm-sched-card" aria-labelledby="adm-blog-post-title">
+            <header class="adm-sched-head">
+              <div>
+                <span class="mono">Editorial</span>
+                <h2 id="adm-blog-post-title">Create a blog post</h2>
+                <p>Publish a post to the public blog archive.</p>
+              </div>
+            </header>
+            <form class="adm-sched-form" id="adm-blog-post-form">
+              <div class="adm-sched-grid">
+                <label>Post title
+                  <input type="text" name="title" maxlength="120" required>
+                </label>
+                <label>Category
+                  <select name="category" required>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Architecture">Architecture</option>
+                    <option value="Payments">Payments</option>
+                    <option value="Design">Design</option>
+                    <option value="Studio">Studio</option>
+                  </select>
+                </label>
+              </div>
+              <label>Short summary
+                <textarea name="excerpt" maxlength="240" required></textarea>
+              </label>
+              <label>Article content
+                <textarea name="body" maxlength="12000" required></textarea>
+              </label>
+              <p class="qa-privacy-note" id="adm-blog-post-status" role="status"></p>
+              <div class="adm-sched-actions">
+                <button type="submit" class="adm-btn adm-btn-primary">Publish post to Blog ↗</button>
+              </div>
+            </form>
+          </section>
+          <div class="qa-list" id="adm-qa-list" aria-live="polite"></div>
+        </div>
+
+        <!-- Tab 3: Newsletter Subscribers -->
+        <div class="admin-panel" id="admin-panel-subscribers" role="tabpanel" hidden>
+          <div class="admin-subs-wrap">
+            <table class="admin-subs-table">
+              <thead>
+                <tr>
+                  <th>Subscriber</th>
+                  <th>Email</th>
+                  <th>Source</th>
+                  <th>Joined</th>
+                  <th>Questions</th>
+                </tr>
+              </thead>
+              <tbody id="adm-subs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell dev-footer">
+      <a class="brand" href="#home" data-route="home" aria-label="Glo Nepa Group Pvt. Ltd. home">
+        <svg class="brand-svg" viewBox="0 0 236 48" aria-hidden="true"><use href="glonepa_brand_assets.svg#glonepa-logo"/></svg>
+      </a>
+      <span class="mono">Admin Console · Browser-local preview state · Glo Nepa Group Pvt. Ltd.</span>
+    </footer>
+  </div>
+
+  <!-- Team Member Profile Modal (Animated SVG Skill Rings) -->
+  <div class="profile-modal-backdrop" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="pm-name" aria-hidden="true">
+    <div class="profile-modal">
+      <div class="profile-modal-top">
+        <span class="mono" id="pm-role">Sample profile</span>
+        <button type="button" class="profile-modal-close" id="pm-close" aria-label="Close profile modal">Close ✕</button>
+      </div>
+      <h3 id="pm-name">Team Member</h3>
+      <p id="pm-bio"></p>
+      <div class="pm-skills" aria-label="Core skill strengths">
+        <div class="pm-skill">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><circle class="track" cx="27" cy="27" r="22"/><circle class="arc" data-ring="0" cx="27" cy="27" r="22"/></svg>
+          <span id="pm-sk-0">Skill 1</span>
+        </div>
+        <div class="pm-skill">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><circle class="track" cx="27" cy="27" r="22"/><circle class="arc" data-ring="1" cx="27" cy="27" r="22"/></svg>
+          <span id="pm-sk-1">Skill 2</span>
+        </div>
+        <div class="pm-skill">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><circle class="track" cx="27" cy="27" r="22"/><circle class="arc" data-ring="2" cx="27" cy="27" r="22"/></svg>
+          <span id="pm-sk-2">Skill 3</span>
+        </div>
+      </div>
+      <dl>
+        <div><dt class="mono">Focus</dt><dd id="pm-focus"></dd></div>
+        <div><dt class="mono">Tools</dt><dd id="pm-tools"></dd></div>
+        <div><dt class="mono">Recent work</dt><dd id="pm-work"></dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Full Blog Article Reader Modal -->
+  <div class="article-modal-backdrop" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="am-title" aria-hidden="true">
+    <div class="article-modal">
+      <div class="article-read-progress"><i id="article-progress-fill"></i></div>
+      <div class="article-modal-head">
+        <span class="mono" id="am-category" style="color:var(--slate)">Journal</span>
+        <div class="article-modal-actions">
+          <button type="button" class="article-action-btn" id="am-copy-btn">Copy link</button>
+          <button type="button" class="article-action-btn" id="am-close-btn" aria-label="Close article">Close ✕</button>
+        </div>
+      </div>
+      <div class="article-modal-scroll" id="article-modal-scroll">
+        <span class="mono" id="am-date" style="color:var(--faint)"></span>
+        <h2 id="am-title">Article Title</h2>
+        <div class="article-byline mono" id="am-byline"></div>
+        <div class="article-body" id="am-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Email (@glonepa.com) Sign-In Modal for Replying -->
+  <div class="team-auth-backdrop" id="team-auth-modal" role="dialog" aria-modal="true" aria-labelledby="ta-title" aria-hidden="true">
+    <div class="team-auth-modal">
+      <div class="profile-modal-top">
+        <span class="mono" style="color:var(--slate)">Team verification</span>
+        <button type="button" class="profile-modal-close" id="ta-close-btn" aria-label="Close sign-in modal">Close ✕</button>
+      </div>
+      <h3 id="ta-title">Sign in to reply</h3>
+      <p id="ta-subtitle">Only Glo Nepa team members using a verified <strong>@glonepa.com</strong> email address can post official answers.</p>
+
+      <!-- Step 1: Enter Company Email -->
+      <form class="team-auth-form team-auth-step" id="ta-email-form" novalidate>
+        <label>Company email
+          <input type="email" id="ta-email-input" name="email" placeholder="name@glonepa.com" autocomplete="email" required>
+        </label>
+        <label>Display name (optional)
+          <input type="text" id="ta-name-input" name="name" placeholder="Auto-filled from your profile or email" maxlength="60">
+        </label>
+        <p class="team-auth-error" id="ta-email-error" role="alert"></p>
+        <button type="submit" class="button button-dark">Send verification code <span>→</span></button>
+      </form>
+
+      <!-- Step 2: Verify Simulated One-Time Code -->
+      <form class="team-auth-form team-auth-step" id="ta-otp-form" hidden novalidate>
+        <div class="team-otp-demo">
+          <span>Preview code for <span id="ta-otp-email-label" style="color:var(--navy);font-weight:600"></span>:<br><strong id="ta-otp-code-display">000000</strong></span>
+          <button type="button" class="team-otp-fill" id="ta-otp-fill-btn">Auto-fill code</button>
+        </div>
+        <label>6-digit verification code
+          <input type="text" id="ta-otp-input" inputmode="numeric" maxlength="6" placeholder="Enter 6 digits" autocomplete="one-time-code" required>
+        </label>
+        <p class="team-auth-error" id="ta-otp-error" role="alert"></p>
+        <div class="team-auth-actions">
+          <button type="button" class="team-auth-back" id="ta-back-btn">← Different email</button>
+          <button type="submit" class="button button-dark">Verify &amp; sign in <span>↗</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Team Meeting Runner Modal -->
+  <div class="tm-runner-backdrop" id="team-meeting-modal" role="dialog" aria-modal="true" aria-labelledby="tm-modal-title" aria-hidden="true">
+    <div class="tm-runner-modal">
+      <div class="tm-runner-head">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <span class="qa-topic-pill" id="tm-modal-type">Team Sync</span>
+            <span class="adm-status-pill is-live" id="tm-modal-status">In progress</span>
+          </div>
+          <h3 id="tm-modal-title">Meeting Title</h3>
+          <p id="tm-modal-meta">Date · Time · Duration</p>
+        </div>
+        <div class="tm-timer-bar">
+          <span class="tm-timer-display" id="tm-timer-display">00:00</span>
+          <button type="button" class="adm-btn" style="min-height:34px;padding:0 11px;font-size:12px" id="tm-timer-toggle-btn">Pause</button>
+          <button type="button" class="profile-modal-close" id="tm-close-btn" aria-label="Close meeting runner">✕</button>
+        </div>
+      </div>
+
+      <div class="tm-runner-scroll">
+        <div class="tm-runner-link-bar" id="tm-link-bar">
+          <span id="tm-room-text">Kathmandu HQ · Studio Room</span>
+          <button type="button" class="adm-btn" style="min-height:34px;padding:0 12px;font-size:11.5px" id="tm-copy-room-btn">Copy link</button>
+        </div>
+
+        <div class="tm-runner-section">
+          <h4>Agenda</h4>
+          <p class="tm-runner-agenda" id="tm-agenda-text">No agenda noted.</p>
+        </div>
+
+        <div class="tm-runner-section">
+          <h4>Attendance (tap to mark present)</h4>
+          <div class="tm-attend-list" id="tm-attend-list"></div>
+        </div>
+
+        <div class="tm-runner-section">
+          <h4>Action items &amp; decisions</h4>
+          <div class="tm-actions-list" id="tm-actions-list"></div>
+          <form class="tm-action-add" id="tm-add-action-form">
+            <input type="text" id="tm-action-input" placeholder="Add action item or key decision…" maxlength="180" required>
+            <select id="tm-action-owner" aria-label="Assign owner"></select>
+            <button type="submit" class="adm-btn adm-btn-primary" style="min-height:42px">+ Add</button>
+          </form>
+        </div>
+
+        <div class="tm-runner-section">
+          <label for="tm-minutes-summary">Meeting summary / minutes
+            <textarea class="tm-summary-input" id="tm-minutes-summary" placeholder="Capture recap notes, blockers, and next steps…" maxlength="1000"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="tm-runner-foot">
+        <button type="button" class="adm-btn" id="tm-save-draft-btn">Save progress</button>
+        <button type="button" class="button button-dark" style="min-height:40px;padding:0 18px;font-size:12.5px" id="tm-complete-btn">End &amp; save minutes <span>✓</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single Clean Page Switcher Pill -->
+  <div class="view-switcher" role="tablist" aria-label="Switch preview page">
+    <button type="button" role="tab" aria-selected="true" data-route="home" class="is-active">Glo Nepa</button>
+    <button type="button" role="tab" aria-selected="false" data-route="nepolive">NepoLive</button>
+    <button type="button" role="tab" aria-selected="false" data-route="team">Team</button>
+    <button type="button" role="tab" aria-selected="false" data-route="blog">Blog</button>
+    <button type="button" role="tab" aria-selected="false" data-route="admin">Admin</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="glonepa_nepolive_live_preview.js" defer></script>
+</body>
+</html>

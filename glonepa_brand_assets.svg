@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="glonepa-gn-mark" viewBox="0 0 68 50">
+      <path d="M35.2 12.2 C32.8 6.4 26.8 3.6 20.6 3.8 C10.8 4.1 3.5 12.2 3.5 22.8 C3.5 33.4 10.6 41.2 21 41.2 C26.6 41.2 31.6 38.8 34.4 35.4 L34.4 23.8 L27.6 23.8 L27.6 24.8 L30.6 24.8 L30.6 34.4 C28.6 37.2 25.4 39.2 21.4 39.2 C13.2 39.2 8.2 32.4 8.2 22.8 C8.2 13.0 13.2 5.6 21.2 5.6 C27.2 5.6 31.8 8.8 33.9 14.0 Z" fill="currentColor"/>
+      <path d="M31.4 15.8 C35.8 16.0 39.4 19.6 42.4 25.2 L51.4 40.4 C54.2 44.8 58.6 46.8 63.4 46.0 L63.2 44.8 C59.4 45.2 56.0 43.2 53.6 38.8 L45.0 23.6 C41.6 17.6 37.0 14.6 31.4 14.4 Z" fill="currentColor"/>
+      <rect x="37.8" y="16.2" width="1.05" height="23.4" fill="currentColor"/>
+      <rect x="35.8" y="39.2" width="5.2" height="0.95" fill="currentColor"/>
+      <rect x="52.4" y="14.2" width="1.05" height="24.4" fill="currentColor"/>
+      <rect x="50.2" y="14.0" width="5.4" height="0.95" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="glonepa-logo" viewBox="0 0 236 48">
+      <g transform="translate(0, 1) scale(0.9)">
+        <use href="#glonepa-gn-mark" width="68" height="50"/>
+      </g>
+      <line x1="66" y1="9" x2="66" y2="39" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+      <text x="77" y="23" fill="currentColor" font-family="Poppins, system-ui, sans-serif" font-size="13.5" font-weight="600" letter-spacing="-0.02em">Glo Nepa Group Pvt. Ltd</text>
+      <text x="77" y="37" fill="currentColor" fill-opacity="0.68" font-family="Poppins, system-ui, sans-serif" font-size="10.2" font-weight="500" letter-spacing="0.06em">EST. 2025</text>
+    </symbol>
+
+    <path id="gn-stamp-top-arc" d="M 18 60 A 42 42 0 1 1 102 60"/>
+    <path id="gn-stamp-bot-arc" d="M 102 60 A 42 42 0 1 1 18 60"/>
+
+    <symbol id="glonepa-stamp" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <circle cx="60" cy="60" r="41" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text fill="currentColor" font-family="Poppins, system-ui, sans-serif" font-size="8.6" font-weight="600" letter-spacing="0.05em">
+        <textPath href="#gn-stamp-top-arc" startOffset="50%" text-anchor="middle">Glo Nepa Group Pvt. Ltd</textPath>
+      </text>
+      <text fill="currentColor" font-family="Poppins, system-ui, sans-serif" font-size="7.9" font-weight="600" letter-spacing="0.08em">
+        <textPath href="#gn-stamp-bot-arc" startOffset="50%" text-anchor="middle">★ Est. 2025 ★</textPath>
+      </text>
+      <g transform="translate(30, 38) scale(0.88)">
+        <use href="#glonepa-gn-mark" width="68" height="50"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
